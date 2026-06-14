@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Logístico - Gestão de Entregas</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Dashboard Logístico</h1>
+            <div class="header-actions">
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="filter-transportadora">Transportadora:</label>
+                        <select id="filter-transportadora">
+                            <option value="all">Todas</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-regiao">Região:</label>
+                        <select id="filter-regiao">
+                            <option value="all">Todas</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="btn-add-entrega" class="btn-primary">➕ Adicionar nova entrega</button>
+            </div>
+        </header>
+
+        <!-- KPIs Section -->
+        <section class="kpis">
+            <div class="card kpi-card">
+                <h3>Total de Entregas</h3>
+                <p id="kpi-total">0</p>
+            </div>
+            <div class="card kpi-card">
+                <h3>Total de Atrasadas</h3>
+                <p id="kpi-atrasadas">0</p>
+            </div>
+            <div class="card kpi-card">
+                <h3>% de Atrasos</h3>
+                <p id="kpi-percentual">0%</p>
+            </div>
+            <div class="card kpi-card">
+                <h3>Maior Atraso</h3>
+                <p id="kpi-maior-atraso">0 dias</p>
+            </div>
+        </section>
+
+        <!-- Alerts Section -->
+        <section class="alerts" id="alerts-container">
+            <!-- Badges will be inserted here -->
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-grid">
+            <div class="card chart-container">
+                <h3>Atrasos por Transportadora</h3>
+                <canvas id="chart-transportadora"></canvas>
+            </div>
+            <div class="card chart-container">
+                <h3>Atrasadas vs No Prazo</h3>
+                <canvas id="chart-status"></canvas>
+            </div>
+            <div class="card chart-container">
+                <h3>Atrasos por Região</h3>
+                <canvas id="chart-regiao"></canvas>
+            </div>
+            <div class="card ranking-container">
+                <h3>Ranking de Atrasos</h3>
+                <ul id="ranking-list">
+                    <!-- Ranking items will be inserted here -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Table Section -->
+        <section class="table-section">
+            <div class="card">
+                <h3>Detalhamento de Todas as Entregas</h3>
+                <div class="table-responsive">
+                    <table id="table-entregas">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Transportadora</th>
+                                <th>Região</th>
+                                <th>Status</th>
+                                <th>Atraso (Dias)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Table rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal Adicionar Entrega -->
+    <div id="modal-entrega" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Adicionar Nova Entrega</h2>
+            <form id="form-entrega">
+
+                <div class="form-group">
+                    <label for="trans-entrega">Transportadora:</label>
+                    <input type="text" id="trans-entrega" required placeholder="Ex: RotaMax">
+                </div>
+                <div class="form-group">
+                    <label for="regiao-entrega">Região:</label>
+                    <input type="text" id="regiao-entrega" required placeholder="Ex: Sudeste">
+                </div>
+                <div class="form-group">
+                    <label for="prazo-entrega">Prazo (dias):</label>
+                    <input type="number" id="prazo-entrega" required placeholder="Ex: 5">
+                </div>
+                <div class="form-group">
+                    <label for="dias-entrega">Dias Decorridos:</label>
+                    <input type="number" id="dias-entrega" required placeholder="Ex: 3">
+                </div>
+                <button type="submit" class="btn-submit">Salvar Entrega</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
